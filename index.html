@@ -144,7 +144,7 @@ const tagOf=x=>{const s=st(x),tag=s==='open'?(x.close===today?['Closes today',1]
 return tag};
 const card=x=>{const s=st(x),tag=tagOf(x);
 const F=[['Price band',band(x)],['Minimum',rs(x.min*x.hi)],s==='open'?['Closes',day(x.close)]:s==='soon'?['Opens',day(x.open)]:['Lists',day(x.list)]];
-return `<div class="row" data-s="${slug(x)}"><div class="top">${mono(x)}<div><h3><a href="#${slug(x)}">${esc(x.name)}</a></h3><span class="mut">${x.sme?'SME':'Mainboard'}</span></div>${x.sub!=null?ring(x):'<span></span>'}</div><span class="tag ${tag[1]?'hot':''}">${tag[0]}</span>${x.sub!=null?` <span class="mut" style="font-size:14px;white-space:nowrap">As of ${esc(x.at)}</span>`:''}${gmp(x)}${facts(F)}<p class="more">View details</p></div>`};
+return `<div class="row" data-s="${slug(x)}"><div class="top">${mono(x)}<div><h3><a href="#${slug(x)}">${esc(x.name)}</a></h3><span class="mut">${x.sme?'SME':'Mainboard'}</span></div>${x.sub!=null?ring(x):'<span></span>'}</div><span class="tag ${tag[1]?'hot':''}">${tag[0]}</span>${gmp(x).replace(/<br>.*<\/span>/,'')}${facts(F)}<p class="more">View details</p></div>`};
 const list=()=>{$('lists').innerHTML=[['open','Open'],['wait','Closed'],['soon','Opening soon']].map(([s,h])=>{const a=by(s).sort((p,q)=>(s==='wait'?p.list<q.list:p.close<q.close)?-1:1);return `<h2>${h}</h2>`+(a.length?'<div class="cards">'+a.map(card).join('')+'</div>':'<p class="mut">Nothing here right now.</p>')}).join('');
 for(const b of $('seg').children){b.setAttribute('aria-pressed',b.dataset.v===seg);b.textContent=`${b.dataset.v==='1'?'SME':'Mainboard'}: ${D.filter(x=>st(x)==='open'&&x.sme==b.dataset.v).length} open`}
 const g=by('listed').sort((a,b)=>pc(b)-pc(a)),m=Math.max(1,...g.map(x=>Math.abs(pc(x)))),lo=g.filter(x=>x.lp<x.hi).length;
