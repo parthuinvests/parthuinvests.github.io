@@ -58,7 +58,7 @@ nav a[aria-current]{background:var(--gold);color:#fff}
 <nav aria-label="Sections"><div class="in"><a href="#ipos"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>IPOs</a><a href="#notes"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Calculator</a></div></nav>
 <main class="in">
 <style>
-.f{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.f button{border-radius:99px;padding:6px 18px}.f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.f button{border-radius:99px;padding:6px 18px}#seg{display:grid;grid-template-columns:1fr 1fr;max-width:440px}#seg button{padding:6px 8px;font-weight:700}.f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
 .row{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
 .top{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center}.top .mut{display:block}
@@ -71,7 +71,7 @@ nav a[aria-current]{background:var(--gold);color:#fff}
 .g .t{position:relative;height:20px;background:linear-gradient(var(--mut),var(--mut)) 50%/2px 100% no-repeat}.g .t i{position:absolute;top:0;height:100%;border-radius:5px}.g b{text-align:right;font-size:15px}
 </style>
 <section id="s-ipos">
-<a class="site cta getl" href="#get"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Download the app</a><div class="f" id="seg"><button data-v="all">All</button><button data-v="0">Mainboard</button><button data-v="1">SME</button></div>
+<a class="site cta getl" href="#get"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Download the app</a><div class="f" id="seg"><button data-v="0">Mainboard</button><button data-v="1">SME</button></div>
 <div id="lists"></div>
 <section id="get" class="site"><h2>Get the app</h2><div class="cards">
 <div class="row"><h3>Add to home screen</h3><p>Works on Android and iPhone. Nothing to download, and it stays up to date.</p><button id="pwa" class="cta" hidden>Add now</button><p id="pwah"><b>Android:</b> in Chrome, open the menu and tap Add to home screen.<br><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.</p></div>
@@ -115,10 +115,10 @@ const rs=(n,d=2)=>(n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{maxim
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),day=d=>d?+d.slice(8)+' '+MO[d.slice(5,7)-1]:'Not announced';
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let D=[],seg=get('pi-seg','all'),notes=get('pi-notes',[]);
+let D=[],seg=String(get('pi-seg','0'))==='1'?'1':'0',notes=get('pi-notes',[]);
 const st=x=>x.lp?'listed':today<x.open?'soon':today<=x.close?'open':'wait';
 const band=x=>x.lo===x.hi?rs(x.hi):rs(x.lo)+'–'+rs(x.hi).slice(1),pc=x=>(x.lp/x.hi-1)*100,sg=n=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(1)+'%';
-const by=s=>D.filter(x=>st(x)===s&&(seg==='all'||x.sme==seg));
+const by=s=>D.filter(x=>st(x)===s&&x.sme==seg);
 const gmp=x=>x.gmp==null||Date.parse(today)-Date.parse(x.checked)>2*864e5?'<p class="gm"><b>GMP: no current quote</b></p>':`<p class="gm"><b>GMP ${rs(x.gmp)} (${sg(x.gmp/x.hi*100)}) (unverified)</b><br><span class="mut">Third-party quote, ${x.gmpAt?esc(x.gmpAt):'no time given'}${x.gmpRange?`. Other quotes: ${rs(x.gmpRange[0])} to ${rs(x.gmpRange[1])}`:''}</span></p>`;
 const slug=x=>'ipo-'+x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const facts=F=>`<div class="facts">${F.map(f=>`<div><span>${f[0]}</span>${esc(f[1])}</div>`).join('')}</div>`,cr=n=>rs(n)+' crore';
@@ -132,7 +132,7 @@ const card=x=>{const s=st(x),tag=tagOf(x);
 const F=[['Price band',band(x)],['Minimum',rs(x.min*x.hi)],s==='open'?['Closes',day(x.close)]:s==='soon'?['Opens',day(x.open)]:['Lists',day(x.list)]];
 return `<div class="row" data-s="${slug(x)}"><div class="top">${mono(x)}<div><h3><a href="#${slug(x)}">${esc(x.name)}</a></h3><span class="mut">${x.sme?'SME':'Mainboard'}</span></div>${x.sub!=null?ring(x):'<span></span>'}</div><span class="tag ${tag[1]?'hot':''}">${tag[0]}</span>${x.sub!=null?` <span class="mut" style="font-size:14px;white-space:nowrap">As of ${esc(x.at)}</span>`:''}${gmp(x)}${facts(F)}<p class="more">View details</p></div>`};
 const list=()=>{$('lists').innerHTML=[['open','Open'],['wait','Closed'],['soon','Opening soon']].map(([s,h])=>{const a=by(s).sort((p,q)=>(s==='wait'?p.list<q.list:p.close<q.close)?-1:1);return `<h2>${h}</h2>`+(a.length?'<div class="cards">'+a.map(card).join('')+'</div>':'<p class="mut">Nothing here right now.</p>')}).join('');
-for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.v===seg);
+for(const b of $('seg').children){b.setAttribute('aria-pressed',b.dataset.v===seg);b.textContent=`${b.dataset.v==='1'?'SME':'Mainboard'}: ${D.filter(x=>st(x)==='open'&&x.sme==b.dataset.v).length} open`}
 const g=by('listed').sort((a,b)=>pc(b)-pc(a)),m=Math.max(1,...g.map(x=>Math.abs(pc(x)))),lo=g.filter(x=>x.lp<x.hi).length;
 $('lh').textContent=g.length?`${lo} of ${g.length} recent IPOs listed below issue price`:'How recent IPOs listed';
 $('gains').innerHTML=g.map(x=>{const p=pc(x),w=Math.abs(p)/m*50;return `<div class="g tap" data-s="${slug(x)}"><span><a href="#${slug(x)}">${esc(x.name)}</a></span><span class="t"><i style="width:${w}%;${p<0?'right':'left'}:50%;background:var(${p<0?'--red':'--up'})"></i></span><b class="${p<0?'hot':p>0?'up':''}">${sg(p)}</b></div>`}).join('')};
