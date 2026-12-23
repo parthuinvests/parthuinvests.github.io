@@ -163,11 +163,11 @@ const o=s==='new'?a:[...a].sort(s==='lg'?(p,q)=>pc(q)-pc(p):key),n=all?o.length:
 $('plist').innerHTML=o.slice(0,n).map(x=>{const d=D.find(y=>y.name===x.name),t=esc(x.name);return `<div class="lr"><h3>${d?`<a href="#${slug(d)}">${t}</a>`:t}</h3><span class="mut">Listed ${day(x.list)}</span><div class="p"><div><span>Issue price</span>${rs(x.hi)}</div><div><span>Listed at</span>${rs(x.lp)}<b class="${cl(pc(x))}">${sg(pc(x))}</b></div><div><span>Now</span>${x.cmp==null?'No price yet':rs(x.cmp)+`<b class="${cl(now(x))}">${sg(now(x))}</b>`}</div></div></div>`}).join('');
 $('p-all').hidden=o.length<=15;$('p-all').textContent=all?'Show fewer':`Show all ${o.length}`;
 $('pnote').textContent='Percentages compare with the issue price. Listing prices can differ slightly between NSE and BSE. Past results do not tell you how the next IPO will do.'};
-const costly=x=>{const w=n=>n.toFixed(1);if(!x.pe)return '<h2>Is it costly?</h2><p>P/E ratio: not found yet.</p>';
-let t=`<h2>Is it costly?</h2><p>At the top price, you pay <b>₹${w(x.pe)}</b> for every ₹1 of yearly profit. This is a <b>P/E ratio of ${w(x.pe)}</b> <span class="mut">(${esc(x.peNote||'approximate')})</span>.</p>`;
+const costly=x=>{const w=n=>n.toFixed(1);if(!x.pe)return '<h2>Overvalued or undervalued?</h2><p>P/E ratio: not found yet.</p>';
+let t=`<h2>Overvalued or undervalued?</h2><p>At the top price, you pay <b>₹${w(x.pe)}</b> for every ₹1 of yearly profit. This is a <b>P/E ratio of ${w(x.pe)}</b> <span class="mut">(${esc(x.peNote||'approximate')})</span>.</p>`;
 const p=x.peers;if(!p||!p.length)return t+`<p class="mut">${p?'No similar listed company is available to compare with.':'P/E of similar listed companies: not found yet.'}</p>`;
 const big=150,u=p.filter(a=>a[1]!=null&&a[1]<=big),m=med(u.map(a=>a[1])),q=x.pe/m;
-if(u.length)t+=`<p>${u.length===1?`${esc(u[0][0])}, the only peer we can compare, is at ${w(m)}.`:`The middle of its listed peers is ${w(m)}.`} <b>On P/E, this IPO is ${q>1.1?'costlier':q<.9?'cheaper':'priced about the same'}${u.length===1||q>=.9&&q<=1.1?'':' than the middle peer'}.</b></p>`;
+if(u.length)t+=`<p>${u.length===1?`${esc(u[0][0])}, the only peer we can compare, is at ${w(m)}.`:`The middle of its listed peers is ${w(m)}.`} <b>On P/E, this IPO looks ${q>1.1?'overvalued':q<.9?'undervalued':'fairly valued'} against ${u.length===1?'this peer':'its peers'}.</b></p>`;
 const a=[[x.name,x.pe,1],...p].sort((c,d)=>(c[1]??1e9)-(d[1]??1e9)),mx=Math.min(Math.max(...a.map(c=>c[1]||0)),Math.max(big,x.pe));
 t+='<div class="pes">'+a.map(c=>`<div class="${c[2]?'me':''}"><span>${esc(c[0])}${c[2]?' (this IPO)':''}</span><i><u style="width:${c[1]==null?0:Math.max(2,Math.min(1,c[1]/mx)*100)}%"></u></i><b>${c[1]==null?'Loss':w(c[1])}</b></div>`).join('')+'</div>';
 if(p.some(c=>c[1]>big))t+=`<p class="mut">A P/E above ${big} usually means very little profit, so we leave those peers out of the middle figure.</p>`;
