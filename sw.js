@@ -1,5 +1,5 @@
 // Newest copy first; the saved copy only when offline.
-const C='ipo-diary-1',F=['./','ipos.json','manifest.webmanifest','icon-192.png'];
+const C='ipo-diary-2',F=['./','ipos.json','perf.json','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('.apk'))return;

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://parthuinvests.github.io/sitemap.xml
