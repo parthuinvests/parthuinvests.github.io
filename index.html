@@ -28,7 +28,13 @@ button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--bar
 <style>.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;border-radius:14px;background:var(--gold);color:#fff;font-weight:700;text-decoration:none;margin:8px 0;cursor:pointer}.getl{display:flex;gap:10px;margin:20px 0 0;font-size:18px;min-height:54px}@media(min-width:701px){.getl{display:inline-flex}}.app .site{display:none!important}#get{scroll-margin-top:12px}</style>
 <script>if(location.hostname==='appassets.androidplatform.net'||matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.documentElement.classList.add('app');
 if('serviceWorker'in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.goatcounter={no_onload:true};
+const from=location.hostname==='appassets.androidplatform.net'?'/android-app':document.documentElement.classList.contains('app')?'/home-screen':'';
+const hit=(o)=>{try{window.goatcounter.count&&window.goatcounter.count(o||{path:from+'/'+location.hash.slice(1)})}catch(e){}};
+addEventListener('hashchange',()=>hit());
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href$=".apk"],#pwa');if(a)hit({path:a.id?'tap-add-to-home-screen':'tap-download-apk',title:a.textContent.trim(),event:true})});
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;const b=document.getElementById('pwa');if(b){b.hidden=false;b.onclick=async()=>{ask.prompt();await ask.userChoice;b.hidden=true}}});</script>
+<script data-goatcounter="https://parthuinvests.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="hit()"></script>
 </head><body>
 <style>
 header{position:relative;color:#fff;background:linear-gradient(160deg,#0a4a33,#0f6b4a);overflow:hidden}
