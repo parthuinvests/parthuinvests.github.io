@@ -25,7 +25,7 @@ button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--bar
 </style><meta name="description" content="Indian IPO dates, price band, subscription, listing results and unverified GMP in one place, from Parthu Invests.">
 <meta property="og:title" content="Parthu’s IPO Diary"><meta property="og:description" content="Indian IPO dates, subscription and listing results in one place."><meta property="og:image" content="https://parthuinvests.github.io/banner.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<style>.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;border-radius:14px;background:var(--gold);color:#fff;font-weight:700;text-decoration:none;margin:8px 0;cursor:pointer}.getl{display:inline-block;margin-top:20px;font-weight:700;text-decoration-color:var(--bar);text-decoration-thickness:3px;text-underline-offset:5px}.app .site{display:none!important}#get{scroll-margin-top:12px}</style>
+<style>.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;border-radius:14px;background:var(--gold);color:#fff;font-weight:700;text-decoration:none;margin:8px 0;cursor:pointer}.getl{display:flex;gap:10px;margin:20px 0 0;font-size:18px;min-height:54px}@media(min-width:701px){.getl{display:inline-flex}}.app .site{display:none!important}#get{scroll-margin-top:12px}</style>
 <script>if(location.hostname==='appassets.androidplatform.net'||matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.documentElement.classList.add('app');
 if('serviceWorker'in navigator&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{});
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;const b=document.getElementById('pwa');if(b){b.hidden=false;b.onclick=async()=>{ask.prompt();await ask.userChoice;b.hidden=true}}});</script>
@@ -65,7 +65,7 @@ nav a[aria-current]{background:var(--gold);color:#fff}
 .g .t{position:relative;height:20px;background:linear-gradient(var(--mut),var(--mut)) 50%/2px 100% no-repeat}.g .t i{position:absolute;top:0;height:100%;border-radius:5px}.g b{text-align:right;font-size:15px}
 </style>
 <section id="s-ipos">
-<a class="site getl" href="#get">Get the app on your phone</a><div class="f" id="seg"><button data-v="all">All</button><button data-v="0">Mainboard</button><button data-v="1">SME</button></div>
+<a class="site cta getl" href="#get"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Download the app</a><div class="f" id="seg"><button data-v="all">All</button><button data-v="0">Mainboard</button><button data-v="1">SME</button></div>
 <div id="lists"></div>
 <section id="get" class="site"><h2>Get the app</h2><div class="cards">
 <div class="row"><h3>Add to home screen</h3><p>Works on Android and iPhone. Nothing to download, and it stays up to date.</p><button id="pwa" class="cta" hidden>Add now</button><p id="pwah"><b>Android:</b> in Chrome, open the menu and tap Add to home screen.<br><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.</p></div>
