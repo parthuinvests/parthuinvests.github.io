@@ -81,8 +81,8 @@ nav a[aria-current]{background:var(--gold);color:#fff}
 <div class="row"><h3>Add to home screen</h3><p>Works on Android and iPhone. Nothing to download, and it stays up to date.</p><button id="pwa" class="cta" hidden>Add now</button><p id="pwah"><b>Android:</b> in Chrome, open the menu and tap Add to home screen.<br><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.</p></div>
 <div class="row"><h3>Android app file (APK)</h3><p>Version 1.4, for Android 8 and newer. New: save your family’s PANs on your phone and see each person’s allotment result for IPOs handled by MUFG Intime. For other registrars, the app fills the PAN for you. Download it only from this page.</p><a class="cta" href="Parthus-IPO-Diary.apk" download>Download APK</a><p>Open the file after it downloads. Android will ask you to allow installs from your browser and may show a warning, because the app is not from the Play Store.</p></div></div></section>
 <h2 id="lh">How recent IPOs listed</h2><p class="mut">Listing price against the top issue price. This is what happened, not a forecast.</p><div id="gains"></div><p><a class="bk" href="#listed">See all IPOs listed in the last 3 months</a></p>
-<h2>About the GMP shown here</h2>
-<p>GMP is an unofficial price from unregulated trades, reported by third parties. It is unverified, can be manipulated, and different sites often show different numbers. Treat it as talk, not as a listing price.</p>
+<h2 id="buzz">What is Buzz?</h2>
+<p>Buzz is our short name for grey market premium (GMP): the extra price some people are said to pay before listing. It comes from unregulated trades and is reported by third parties. It is unverified, can be manipulated, and different sites often show different numbers. Treat it as talk, not as a listing price.</p>
 <p>On 16 December 2026 SEBI told exchanges, brokers and other regulated firms to stop publishing GMP, or linking to sites that do.</p>
 <p>Read the RHP and check live numbers on <a href="https://www.nseindia.com/">NSE</a> or <a href="https://www.bseindia.com/">BSE</a>.</p>
 </section>
@@ -128,8 +128,8 @@ textarea{width:100%;min-height:330px;line-height:1.55;resize:vertical}
 <p class="mut">Allotment dates are tentative and results often appear late in the evening. Never share an OTP or UPI PIN with anyone to check a result.</p>
 </section>
 <section id="s-notes" hidden>
-<h2>What could you gain or lose?</h2><p>Pick an IPO and enter a GMP (unverified) or any gain or loss. Saved results stay on this device.</p>
-<div class="form"><label>IPO<select id="n-ipo"></select></label><label>GMP or gain to test, ₹ per share<input id="n-gmp" type="number" inputmode="decimal" step="any" placeholder="For example 12 or -5"></label><label>Minimum applications allotted<input id="n-qty" type="number" inputmode="numeric" min="1" value="1"></label><label>Your note<input id="n-src" maxlength="60" placeholder="Optional"></label></div>
+<h2>What could you gain or lose?</h2><p>Pick an IPO and enter the Buzz (unverified) or any gain or loss. Saved results stay on this device.</p>
+<div class="form"><label>IPO<select id="n-ipo"></select></label><label>Buzz or gain to test, ₹ per share<input id="n-gmp" type="number" inputmode="decimal" step="any" placeholder="For example 12 or -5"></label><label>Minimum applications allotted<input id="n-qty" type="number" inputmode="numeric" min="1" value="1"></label><label>Your note<input id="n-src" maxlength="60" placeholder="Optional"></label></div>
 <div class="out" id="calc" aria-live="polite"></div><button class="go" id="n-save">Save result</button> <span id="n-msg" class="mut" role="status"></span>
 <div id="saved"></div><p class="mut">These are sums, not a forecast. Figures ignore tax and charges.</p>
 </section>
@@ -146,7 +146,7 @@ let D=[],seg=String(get('pi-seg','0'))==='1'?'1':'0',notes=get('pi-notes',[]);
 const st=x=>x.lp?'listed':today<x.open?'soon':today<=x.close?'open':'wait';
 const band=x=>x.lo===x.hi?rs(x.hi):rs(x.lo)+'–'+rs(x.hi).slice(1),pc=x=>(x.lp/x.hi-1)*100,sg=n=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(1)+'%';
 const by=s=>D.filter(x=>st(x)===s&&x.sme==seg);
-const gmp=x=>x.gmp==null||Date.parse(today)-Date.parse(x.checked)>2*864e5?'<p class="gm"><b>GMP: no current quote</b></p>':`<p class="gm"><b>GMP ${rs(x.gmp)} (${sg(x.gmp/x.hi*100)}) (unverified)</b><br><span class="mut">Third-party quote, ${x.gmpAt?esc(x.gmpAt):'no time given'}${x.gmpRange?`. Other quotes: ${rs(x.gmpRange[0])} to ${rs(x.gmpRange[1])}`:''}</span></p>`;
+const gmp=x=>x.gmp==null||Date.parse(today)-Date.parse(x.checked)>2*864e5?'<p class="gm"><b>Buzz: no current quote</b></p>':`<p class="gm"><b>Buzz ${rs(x.gmp)} (${sg(x.gmp/x.hi*100)}) (unverified)</b><br><span class="mut">Unofficial grey-market price, ${x.gmpAt?esc(x.gmpAt):'no time given'}${x.gmpRange?`. Other quotes: ${rs(x.gmpRange[0])} to ${rs(x.gmpRange[1])}`:''}</span></p>`;
 const slug=x=>'ipo-'+x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const facts=F=>`<div class="facts">${F.map(f=>`<div><span>${f[0]}</span>${esc(f[1])}</div>`).join('')}</div>`,cr=n=>rs(n)+' crore';
 const PAL=[['#d3f2e1','#0b5239'],['#ffdfe0','#8f1524'],['#d9e8ff','#123f85'],['#ffeac2','#6d4300'],['#e8defc','#4b2791'],['#d2f1f5','#0b4c57']];
