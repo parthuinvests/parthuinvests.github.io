@@ -35,7 +35,7 @@ addEventListener('hashchange',()=>hit());
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href$=".apk"],#pwa');if(a)hit({path:a.id?'tap-add-to-home-screen':'tap-download-apk',title:a.textContent.trim(),event:true})});
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;const b=document.getElementById('pwa');if(b){b.hidden=false;b.onclick=async()=>{ask.prompt();await ask.userChoice;b.hidden=true}}});</script>
 <script data-goatcounter="https://parthuinvests.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="hit()"></script>
-</head><body>
+<meta name="google-adsense-account" content="ca-pub-8376432671989028"></head><body>
 <style>
 header{position:relative;color:#fff;background:linear-gradient(160deg,#0a4a33,#0f6b4a);overflow:hidden}
 .pic{position:absolute;left:0;right:0;bottom:0;width:100%;height:230px}.lg{display:none}
