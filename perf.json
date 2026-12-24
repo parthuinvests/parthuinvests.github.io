@@ -1,4 +1,8 @@
 {"asOf":"2026-12-23","from":["2026-09-24","2026-10-01"],"list":[
+{"name": "Carlsberg India", "sme": 0, "list": "2026-12-24", "hi": 425, "lp": 509},
+{"name": "Ujin Pharma", "sme": 0, "list": "2026-12-24", "hi": 153, "lp": 166},
+{"name": "APPL Containers", "sme": 0, "list": "2026-12-24", "hi": 819, "lp": 850},
+{"name": "Hotel Polo Towers", "sme": 0, "list": "2026-12-24", "hi": 268, "lp": 240},
 {"name": "Svatantra Microfin", "sme": 0, "list": "2026-12-23", "hi": 110, "lp": 112, "cmp": 112.45},
 {"name": "Sillverton Industries", "sme": 0, "list": "2026-12-23", "hi": 72, "lp": 71, "cmp": 73.39},
 {"name": "Paptech Corp", "sme": 1, "list": "2026-12-22", "hi": 100, "lp": 100.08, "cmp": 104.5},
