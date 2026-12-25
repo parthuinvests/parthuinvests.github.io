@@ -65,7 +65,7 @@ nav a[aria-current]{background:var(--gold);color:#fff}
 .mono{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font:700 20px "Inter Tight",Inter,sans-serif}
 .tag{display:inline-block;font-size:14px;font-weight:700;background:var(--track);border-radius:99px;padding:3px 12px;margin-top:4px}.hot{color:var(--red)}.tag.hot{background:var(--red);color:var(--bg)}
 .ring{width:66px;height:66px;display:block}.ring text{font:700 13px Inter,sans-serif;fill:var(--ink);text-anchor:middle}.ring.big{width:120px;height:120px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 14px;margin:12px 0 0}.row .facts{grid-template-columns:repeat(3,minmax(0,auto));justify-content:space-between}.facts div{font-size:16px;font-weight:600}.facts span{display:block;color:var(--mut);font-size:14px;font-weight:400}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 14px;margin:12px 0 0}.row .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{font-size:16px;font-weight:600}.facts span{display:block;color:var(--mut);font-size:14px;font-weight:400}
 .gm{background:var(--soft);color:#0b3d29;padding:10px 14px;margin:14px 0 0;border-radius:14px}
 .g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 62px;gap:10px;align-items:center;padding:7px 0;font-size:16px}
 .g .t{position:relative;height:20px;background:linear-gradient(var(--mut),var(--mut)) 50%/2px 100% no-repeat}.g .t i{position:absolute;top:0;height:100%;border-radius:5px}.g b{text-align:right;font-size:15px}
@@ -155,8 +155,8 @@ const arc=(f,c,o=0)=>`<circle cx="32" cy="32" r="27" fill="none" stroke="var(${c
 const ring=(x,big)=>`<svg class="ring ${big?'big':''}" viewBox="0 0 64 64" role="img" aria-label="${x.sub.toFixed(2)} times subscribed"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--track)" stroke-width="8"/>${arc(Math.min(1,x.sub),x.sub>=1?'--up':'--bar')}<text x="32" y="36">${x.sub.toFixed(x.sub<100?2:0)}x</text></svg>`;
 const tagOf=x=>{const s=st(x),tag=s==='open'?(x.close===today?['Closes today',1]:['Closes '+day(x.close)]):s==='soon'?['Opens '+day(x.open)]:x.list===today?['Due to list today',1]:x.list<today?['Listing result pending']:['Lists '+day(x.list)];
 return tag};
-const card=x=>{const s=st(x),tag=tagOf(x);
-const F=[['Price band',band(x)],['Minimum',rs(x.min*x.hi)],s==='open'?['Closes',day(x.close)]:s==='soon'?['Opens',day(x.open)]:['Lists',day(x.list)]];
+const span=(p,q)=>p===q?day(p):p.slice(0,7)===q.slice(0,7)?+p.slice(8)+'–'+day(q):day(p)+' – '+day(q);const card=x=>{const s=st(x),tag=tagOf(x);
+const F=[['Price band',band(x)],['Minimum',rs(x.min*x.hi)],...(s==='wait'?[['Allotment',x.allot?day(x.allot):'Not set'],['Listing',x.list?day(x.list):'Not set']]:[['Open to close',span(x.open,x.close)],['Allotment',x.allot?day(x.allot):'Not set']])];
 return `<div class="row" data-s="${slug(x)}"><div class="top">${mono(x)}<div><h3><a href="#${slug(x)}">${esc(x.name)}</a></h3><span class="mut">${x.sme?'SME':'Mainboard'}</span></div>${x.sub!=null?ring(x):'<span></span>'}</div><span class="tag ${tag[1]?'hot':''}">${tag[0]}</span>${gmp(x).replace(/<br>.*<\/span>/,'')}${facts(F)}<p class="more">View details</p></div>`};
 const list=()=>{$('lists').innerHTML=[['open','Open'],['wait','Closed'],['soon','Opening soon']].map(([s,h])=>{const a=by(s).sort((p,q)=>(s==='wait'?p.list<q.list:p.close<q.close)?-1:1);return `<h2>${h}</h2>`+(a.length?'<div class="cards">'+a.map(card).join('')+'</div>':'<p class="mut">Nothing here right now.</p>')}).join('');
 for(const b of $('seg').children){b.setAttribute('aria-pressed',b.dataset.v===seg);b.textContent=`${b.dataset.v==='1'?'SME':'Mainboard'}: ${D.filter(x=>st(x)==='open'&&x.sme==b.dataset.v).length} open`}
