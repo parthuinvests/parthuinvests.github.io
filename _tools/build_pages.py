@@ -1,10 +1,12 @@
 """Builds one page per IPO (ipo/<name>.html), ipo/index.html and sitemap.xml from ipos.json.
+Videos come from _tools/videos.json (IPO name as in ipos.json -> YouTube id, upload date, length), kept apart so data updates never touch them.
 Run from the repository root: python3 _tools/build_pages.py"""
 import json, re, glob, os, html, statistics, datetime
 B = 'https://parthuinvests.in/'
 PUB = 'ca-pub-8376432671989028'
 e = html.escape
 D = json.load(open('ipos.json', encoding='utf-8'))
+V = json.load(open('_tools/videos.json', encoding='utf-8'))
 os.makedirs('ipo', exist_ok=True)
 slug = lambda n: re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', n.lower())) + '-ipo'
 dt = lambda s: datetime.date.fromisoformat(s)
@@ -27,6 +29,14 @@ def shell(path, title, h1, desc, body, up='../', extra=''):
 <header><a href="{up}"><img src="{up}icon-192.png" alt="" width="44" height="44">Parthu’s IPO Diary</a></header><main><h1>{e(h1)}</h1>
 {body}</main><footer><a href="{up}">IPO list</a><a href="{up}ipo/">IPO pages</a><a href="{up}guides/">Guides</a><a href="{up}about.html">About</a><a href="{up}contact.html">Contact</a><a href="{up}disclaimer.html">Disclaimer</a><a href="{up}privacy.html">Privacy policy</a><br>For information only, not investment advice.</footer></body></html>
 '''
+
+def video(n):
+    v = V.get(n)
+    if not v: return ''
+    t = f'{n} IPO analysis in Hindi'
+    m, s = v['len'].split(':')
+    ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': t, 'description': f'{n} IPO explained in Hindi: company, issue size, profit, debt, P/E and peers.', 'thumbnailUrl': f'https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg', 'uploadDate': v['date'], 'duration': f'PT{m}M{s}S', 'embedUrl': f'https://www.youtube.com/embed/{v["id"]}'}
+    return f'<h2>Watch the analysis in Hindi</h2><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{e(t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;max-width:300px;aspect-ratio:9/16;border:0;border-radius:16px;background:#0b5239"></iframe><p class="by">{v["len"]} minutes, made {day(v["date"])}. Figures on this page may be newer. <a href="https://www.youtube.com/watch?v={v["id"]}">Open it on YouTube</a></p><script type="application/ld+json">{json.dumps(ld).replace("<", chr(92) + "u003c")}</script>'
 
 def page(x):
     n, L = x['name'], 'lp' in x
@@ -54,6 +64,7 @@ def page(x):
         if x.get('gmp') is not None:
             g = x['gmp']; pc = g / x['hi'] * 100; rg = x.get('gmpRange')
             o.append(f'<section id="gmp" data-c="{x["checked"]}"><h2>{e(n)} IPO GMP (Buzz)</h2><p><b>{rs(g)} per share ({"+" if pc > 0 else "−" if pc < 0 else ""}{abs(pc):.1f}%), unverified.</b> Quoted {e(x.get("gmpAt", "without a time"))}.{f" Other quotes ranged from {rs(rg[0])} to {rs(rg[1])}." if rg and rg[0] != rg[1] else ""}</p><p>We call grey market premium (GMP) “Buzz”. It comes from unofficial trades, can be manipulated, and is not a forecast of the listing price. <a href="../guides/what-is-gmp.html">Why GMP can mislead you</a></p></section><script>(s=>{{if(Date.now()-Date.parse(s.dataset.c)>2*864e5)s.innerHTML="<h2>GMP (Buzz)</h2><p>No current quote. The last one is too old to show.</p>"}})(document.getElementById("gmp"))</script>')
+    o.append(video(n))
     if x.get('size'):
         r = [['Issue size', rs(x['size']) + ' crore']]
         if x.get('fresh') is not None: r.append(['Fresh issue (money to the company)', rs(x['fresh']) + ' crore'])
