@@ -26,8 +26,8 @@ money = lambda s: s.replace('Rs ', '₹')
 def shell(path, title, h1, desc, body, up='../', extra=''):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{B}{path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{B}banner.png"><meta property="og:type" content="article"><meta name="theme-color" content="#0b5239"><link rel="icon" href="{up}icon-192.png"><link rel="stylesheet" href="{up}guides/style.css">{extra}<script data-goatcounter="https://parthuinvests.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><meta name="google-adsense-account" content="{PUB}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script></head><body>
-<header><a href="{up}"><img src="{up}icon-192.png" alt="" width="44" height="44">Parthu’s IPO Diary</a></header><main><h1>{e(h1)}</h1>
-{body}</main><footer><a href="{up}">IPO list</a><a href="{up}ipo/">IPO pages</a><a href="{up}guides/">Guides</a><a href="{up}about.html">About</a><a href="{up}contact.html">Contact</a><a href="{up}disclaimer.html">Disclaimer</a><a href="{up}privacy.html">Privacy policy</a><br>For information only, not investment advice.</footer></body></html>
+<header><a href="{up}"><img src="{up}icon-192.png" alt="" width="44" height="44">Parthu’s IPO Diary</a><nav aria-label="Menu"><a href="{up}">IPO list</a><a href="{up}guides/">Guides</a><a href="{up}about.html">About Us</a><a href="{up}contact.html">Contact Us</a></nav></header><main><h1>{e(h1)}</h1>
+{body}</main><footer><a href="{up}">IPO list</a><a href="{up}ipo/">IPO pages</a><a href="{up}guides/">Guides</a><a href="{up}about.html">About Us</a><a href="{up}contact.html">Contact Us</a><a href="{up}disclaimer.html">Disclaimer</a><a href="{up}privacy.html">Privacy policy</a><br>For information only, not investment advice.</footer></body></html>
 '''
 
 def video(n):
