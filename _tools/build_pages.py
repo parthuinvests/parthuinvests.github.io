@@ -23,6 +23,16 @@ band = lambda x: rs(x['hi']) if x.get('lo', x['hi']) == x['hi'] else f"{rs(x['lo
 table = lambda rows, head=None: '<div class="tb"><table>' + ('<tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr>' if head else '') + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '</table></div>'
 money = lambda s: s.replace('Rs ', '₹')
 
+def lots(x):
+    '''Minimum application per group at the top price; same rules as lots() in index.html. "min" is one lot for mainboard, two for SME.'''
+    lot = x['min'] // 2 if x['sme'] else x['min']
+    one = lot * x['hi']
+    a = 2 if x['sme'] else 1
+    b = max(a + 1, int(200000 // one) + 1)
+    c = max(b, int(1000000 // one) + 1)
+    rows = [('Retail', a, 2 if x['sme'] else b - 1), ('Small HNI', b, c - 1), ('Big HNI', c, 0)]
+    return lot, one, [(n, f, t, f * lot, f * one) for n, f, t in rows if not t or t >= f]
+
 def shell(path, title, h1, desc, body, up='../', extra=''):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{B}{path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{B}banner.png"><meta property="og:type" content="article"><meta name="theme-color" content="#0b5239"><link rel="icon" href="{up}icon-192.png"><link rel="stylesheet" href="{up}guides/style.css">{extra}<script data-goatcounter="https://parthuinvests.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><meta name="google-adsense-account" content="{PUB}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script></head><body>
@@ -53,9 +63,12 @@ def page(x):
         if x.get('allot'): r.append(['Allotment (expected)', day(x['allot'])])
         if x.get('list'): r.append(['Listing (expected)', day(x['list'])])
         o.append(f'<h2>{e(n)} IPO dates</h2>' + table(r))
-        r = [['Price band', band(x)], ['Minimum shares', num(x['min'])], ['Minimum investment', rs(x['min'] * x['hi'])]]
+        r = [['Price band', band(x)], ['1 lot', num(lots(x)[0]) + ' shares'], ['Price of 1 lot', rs(lots(x)[1])]]
         if x.get('fv'): r.append(['Face value', rs(x['fv'])])
-        o.append('<h2>Price and minimum investment</h2>' + table(r))
+        t = '<h2>Price and lot size</h2>' + table(r) + '<h2>Minimum investment for retail, small HNI and big HNI</h2>'
+        t += table([[n_, (f'{f}' if f == to else f'{f}–{to}') if to else f'{f}+', num(sh), rs(amt)] for n_, f, to, sh, amt in lots(x)[2]], ['Group', 'Lots', 'Shares', 'Amount'])
+        t += '<p>' + ('In an SME IPO, a retail investor applies for exactly 2 lots. ' if x['sme'] else '') + f'Amounts are at the top price of {rs(x["hi"])}. Retail is up to ₹2 lakh{", except in SME IPOs" if x["sme"] else ""}, small HNI is above ₹2 lakh and up to ₹10 lakh, and big HNI is above ₹10 lakh. <a href="../guides/retail-shni-bhni.html">Which category are you in?</a></p>'
+        o.append(t)
         if x.get('sub') is not None:
             c = x.get('cat')
             t = f'<h2>Subscription</h2><p>The issue was subscribed <b>{x["sub"]:.2f} times</b> ({"final figure" if x.get("at") == "final" else "as of " + e(x.get("at", day(x["checked"])))}).</p>'
