@@ -101,6 +101,9 @@ def page(x):
             elif b[1] > 0: t += f' The company kept about {b[2] / b[1] * 100:.1f}% of its {e(lab.lower())} as profit in {b[0]}.'
             t += '</p>'
         o.append(t)
+    r = [[a, e(x[k])] for a, k in (('Lead manager', 'lead'), ('Registrar', 'reg'), ('Exchange', 'exch')) if x.get(k)]
+    if r: o.append('<h2>Who runs the issue</h2>' + table(r))
+    pe = ''
     if not L and x.get('pe'):
         t = f'<h2>Is the price high? P/E and peers</h2><p>At the top price the P/E is <b>{x["pe"]:g}</b> ({e(x.get("peNote", ""))}).</p>'
         P = x.get('peers')
@@ -113,11 +116,10 @@ def page(x):
             if x.get('peersAt'): t += f'<p class="by">Peer prices as of {e(x["peersAt"])}.</p>'
             if x.get('peersNote'): t += f'<p>{e(x["peersNote"])}</p>'
         elif P == []: t += '<p>The prospectus says there are no comparable listed companies.</p>'
-        o.append(t + '<p><a href="../guides/is-the-ipo-price-high.html">How to judge an IPO price</a></p>')
-    r = [[a, e(x[k])] for a, k in (('Lead manager', 'lead'), ('Registrar', 'reg'), ('Exchange', 'exch')) if x.get(k)]
-    if r: o.append('<h2>Who runs the issue</h2>' + table(r))
+        pe = (t + '<p><a href="../guides/is-the-ipo-price-high.html">How to judge an IPO price</a></p>')
     s = re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', n.lower()))
     if not L: o.append(f'<h2>Check allotment</h2><p>Results usually appear late in the evening of the allotment date, on the registrar’s own website. <a href="../#allotment">Open the allotment checker</a></p>')
+    o.append(pe)
     o.append(f'<div class="box"><p>See the live numbers for every open IPO in <a href="../">Parthu’s IPO Diary</a>, or <a href="../#get">get the free Android app</a>.</p></div><p class="by">Compiled from public sources. Dates and figures can change, so check the RHP and the NSE or BSE website before you apply.</p>')
     p = f'ipo/{slug(n)}.html'
     title = f'{n} IPO: listing price, result and financials' if L else f'{n} IPO: date, price, GMP, allotment, P/E'
