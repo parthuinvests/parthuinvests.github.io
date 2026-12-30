@@ -1,4 +1,8 @@
-{"asOf":"2026-12-29","from":["2026-09-24","2026-10-01"],"list":[
+{"asOf":"2026-12-29","from":["2026-09-24", "2026-10-01"],"list":[
+{"name": "Supreet Chemicals", "sme": 0, "list": "2026-12-30", "hi": 142, "lp": 153},
+{"name": "Krishna Buildspace", "sme": 0, "list": "2026-12-30", "hi": 136, "lp": 138.99},
+{"name": "Sagar Defence Engineering", "sme": 0, "list": "2026-12-30", "hi": 98, "lp": 105},
+{"name": "Maharaja Polyfab", "sme": 1, "list": "2026-12-30", "hi": 84, "lp": 84},
 {"name": "Eco Fuel Systems", "sme": 1, "list": "2026-12-29", "hi": 108, "lp": 90, "cmp": 85.5},
 {"name": "Neptune Holidays", "sme": 1, "list": "2026-12-29", "hi": 72, "lp": 72, "cmp": 73.99},
 {"name": "Apar Advertisers", "sme": 1, "list": "2026-12-28", "hi": 75, "lp": 80, "cmp": 76.61},
