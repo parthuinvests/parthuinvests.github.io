@@ -3,7 +3,7 @@ Videos come from _tools/videos.json (IPO name as in ipos.json -> YouTube id, upl
 ipo/archive.json is written by this script: it keeps what we knew before an IPO listed (dates, subscription, P/E, last Buzz quote),
 because ipos.json drops those fields at listing. Do not edit it by hand. Closing prices come from perf.json.
 Run from the repository root: python3 _tools/build_pages.py"""
-import json, re, glob, os, html, statistics, datetime
+import json, re, glob, os, html, statistics, datetime, urllib.parse
 B = 'https://parthuinvests.in/'
 PUB = 'ca-pub-8376432671989028'
 e = html.escape
@@ -116,11 +116,14 @@ def notes(x):
         r.append(f'<b>Lot size after listing:</b> SME shares trade in lots. Here one lot is {num(x["min"] // 2)} shares, about {rs(x["min"] // 2 * x["hi"])} at the issue price, so selling needs a buyer for a full lot.')
     return '<h2>Points to look at</h2><ul>' + ''.join(f'<li>{i}</li>' for i in r) + '</ul>' if r else ''
 
+def share(t, path):
+    return f'<p><a class="wa" href="https://wa.me/?text={urllib.parse.quote(t + " " + B + path)}" target="_blank" rel="noopener">Share on WhatsApp</a></p>'
+
 def shell(path, title, h1, desc, body, up='../', extra=''):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{B}{path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{B}banner.png"><meta property="og:type" content="article"><meta name="theme-color" content="#0b5239"><link rel="icon" href="{up}icon-192.png"><link rel="stylesheet" href="{up}guides/style.css">{extra}<script data-goatcounter="https://parthuinvests.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><meta name="google-adsense-account" content="{PUB}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script></head><body>
 <header><a href="{up}"><img src="{up}icon-192.png" alt="" width="44" height="44">Parthu’s IPO Diary</a><nav aria-label="Menu"><a href="{up}">IPO list</a><a href="{up}guides/">Guides</a><a href="{up}about.html">About Us</a><a href="{up}contact.html">Contact Us</a></nav></header><main><h1>{e(h1)}</h1>
-{body}</main><footer><a href="{up}">IPO list</a><a href="{up}ipo/">IPO pages</a><a href="{up}guides/">Guides</a><a href="{up}about.html">About Us</a><a href="{up}contact.html">Contact Us</a><a href="{up}disclaimer.html">Disclaimer</a><a href="{up}privacy.html">Privacy policy</a><br>For information only, not investment advice.</footer></body></html>
+{body}{share(h1, path)}</main><footer><a href="{up}">IPO list</a><a href="{up}ipo/">IPO pages</a><a href="{up}guides/">Guides</a><a href="{up}tools/">Calculators</a><a href="{up}about.html">About Us</a><a href="{up}contact.html">Contact Us</a><a href="{up}disclaimer.html">Disclaimer</a><a href="{up}privacy.html">Privacy policy</a><br>For information only, not investment advice.</footer></body></html>
 '''
 
 def video(n):
